@@ -13,6 +13,7 @@
 - 无控制台窗口，因此所有致命错误必须走弹窗，否则用户只看到「双击没反应」。
 """
 import os
+import shutil
 import socket
 import sys
 import threading
@@ -63,16 +64,73 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import jobhunter as jh  # noqa: E402
 
 
+def _packed(sub: str) -> Path | None:
+    """PyInstaller 解压出来的资源目录；源码运行时返回 None。"""
+    base = getattr(sys, "_MEIPASS", None)
+    if base:
+        p = Path(base) / sub
+        if p.exists():
+            return p
+    return None
+
+
 def _asset(name: str) -> Path:
-    """优先用打进包里的资源（PyInstaller 解压到 _MEIPASS），其次用 exe 旁边的 assets/。"""
-    packed = Path(getattr(sys, "_MEIPASS", "")) / "assets" / name
-    if packed.exists():
-        return packed
-    return ROOT / "assets" / name
+    """优先用打进包里的资源，其次用 exe 旁边的 assets/。"""
+    packed = _packed(f"assets/{name}")
+    return packed if packed else ROOT / "assets" / name
 
 
 ICON = _asset("app.ico")
 STORAGE = ROOT / "data" / ".webview"
+
+# 打包时打进 _MEIPASS/seed 的示例数据 → 首次运行复制到 exe 旁边的 data/
+SEED_FILES = {
+    "profile.example.json": "profile.json",
+    "resume.example.json": "resume.json",
+    "employers.json": "employers.json",
+    "market-skills.json": "market-skills.json",
+    "settings.json": "settings.json",
+}
+SEED_DIRS = {
+    "questions": "data/questions",
+    "projects": "data/projects",
+    "resumes": "resumes/master",
+}
+
+
+def _bootstrap_data() -> bool:
+    """首次运行：把包内示例数据铺到 exe 旁边，做到「下载一个 exe 就能用」。
+
+    只在目标文件不存在时复制，绝不覆盖用户已经改过的数据。
+    返回 True 表示 data/profile.json 已就绪。
+    """
+    seed = _packed("seed")
+    if not seed:
+        print("[bootstrap] 包内找不到 seed 目录，无法自动初始化")
+        return False
+    data_dir = ROOT / "data"
+    try:
+        data_dir.mkdir(parents=True, exist_ok=True)
+        for src_name, dst_name in SEED_FILES.items():
+            src, dst = seed / src_name, data_dir / dst_name
+            if src.is_file() and not dst.exists():
+                shutil.copy2(src, dst)
+        for src_rel, dst_rel in SEED_DIRS.items():
+            src = seed / src_rel
+            if not src.is_dir():
+                print(f"[bootstrap] seed 中缺少目录 {src_rel}")
+                continue
+            dst = ROOT / dst_rel
+            dst.mkdir(parents=True, exist_ok=True)
+            for f in src.iterdir():
+                if f.is_file() and not (dst / f.name).exists():
+                    shutil.copy2(f, dst / f.name)
+    except OSError as e:
+        print(f"[bootstrap] 复制失败：{e}")
+        return False
+    ok = (data_dir / "profile.json").is_file()
+    print(f"[bootstrap] 完成，profile.json 就绪={ok}，来源={seed}")
+    return ok
 
 
 def _fatal(msg: str):
@@ -196,7 +254,9 @@ def _setup_crash_log():
     if not getattr(sys, "frozen", False):
         return
     try:
-        log = open(ROOT / "data" / "app.log", "a", encoding="utf-8", buffering=1)
+        log_dir = ROOT / "data"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log = open(log_dir / "app.log", "a", encoding="utf-8", buffering=1)
     except Exception:
         return
     sys.stdout = log
@@ -222,11 +282,13 @@ def main():
     _setup_crash_log()
 
     if not (ROOT / "data" / "profile.json").exists():
-        _fatal(
-            "找不到数据目录：\n"
-            f"{ROOT / 'data'}\n\n"
-            "请把 JobSystem.exe 放在 job-system 文件夹内（与 data、resumes 同级）再运行。"
-        )
+        # 打包版自带示例数据：首次运行自动铺开，用户不需要手动 setup
+        if not _bootstrap_data():
+            _fatal(
+                "找不到数据目录，且包内没有可用的示例数据：\n"
+                f"{ROOT / 'data'}\n\n"
+                "如果这是源码运行，请先执行：python scripts/setup.py"
+            )
 
     port, reused = _pick_port(jh)
     if port is None:

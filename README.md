@@ -62,7 +62,7 @@ python scripts/jobhunter.py serve --open        # 打开看板
 
 ```bash
 python scripts/make_icon.py      # 1. 生成 assets/app.ico（16~256 共 7 个尺寸）
-python build.py                  # 2. 打包 dist/JobSystem.exe（约 14MB）
+python build.py                  # 2. 打包 dist/JobSystem.exe（约 18.6MB，自带示例数据）
 python install.py                # 3. 建桌面 + 开始菜单快捷方式（自动先构建）
 python install.py --uninstall    # 只删快捷方式，不动 data/ 里的求职数据
 ```
@@ -71,6 +71,26 @@ python install.py --uninstall    # 只删快捷方式，不动 data/ 里的求�
 - `python build.py --console` —— 保留控制台，能看到 exe 启动崩溃的 traceback；
 - `python build.py --onedir` —— 目录模式，启动更快，便于排查缺依赖；
 - `JOBSYSTEM_PROBE=1 python desktop.py` —— 把 WebView2 实际视口/DPR 写进 `data/_probe.json`，排查布局问题。
+
+### 免安装版（发给不装 Python 的人）
+
+`python build.py` 产出的 `dist/JobSystem.exe` 是**自包含**的：
+
+- 拷到任意空目录双击即用，首次运行自动在同目录铺开 `data/`（内置示例画像与简历）；
+- 不需要 Python、不需要 `setup.py`、不需要联网；
+- 系统要求：Windows 10/11 + WebView2 运行时（装过 Edge 的机器都有）；
+- 18.6 MB 单文件，打包时**只带 `*.example.*` 示例数据，绝不含你的真实简历**。
+
+发给别人的两种方式：
+
+```bash
+python build.py        # 产出 dist/JobSystem.exe
+# ① 直接把 exe 传 GitHub Releases
+# ② 或打包成 zip（exe + 使用说明）一起发
+```
+
+源码版与免安装版共用同一套数据格式：把仓库里的 `data/` 复制到 exe 旁边，
+就能用同一个岗位库继续操作，反之亦然。
 
 ### 数据如何定位（重要）
 

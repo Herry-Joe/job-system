@@ -22,12 +22,53 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ICON = ROOT / "assets" / "app.ico"
 APP_NAME = "JobSystem"
 ENTRY = ROOT / "desktop.py"
+
+
+def prepare_seed(tmp_root: Path) -> Path:
+    """准备要打进包里的示例数据。
+
+    只收 *.example.* 与通用配置文件——用户真实的 profile.json / resume.json /
+    项目卡 / 简历原件绝不进包，否则分发包就等于泄露自己的简历。
+    """
+    seed = tmp_root / "seed"
+    seed.mkdir(parents=True, exist_ok=True)
+
+    mapping = {
+        "data/profile.example.json": "profile.example.json",
+        "data/resume.example.json": "resume.example.json",
+        "data/employers.json": "employers.json",
+        "data/market-skills.json": "market-skills.json",
+        "data/settings.json": "settings.json",
+        "resumes/master/resume-master.example.md": "resumes/resume-master.md",
+    }
+    for src_rel, dst_rel in mapping.items():
+        src = ROOT / src_rel
+        if not src.is_file():
+            print(f"[!] 缺少 {src_rel}，跳过")
+            continue
+        dst = seed / dst_rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+
+    proj_src = ROOT / "data" / "projects"
+    if proj_src.is_dir():
+        proj_dst = seed / "projects"
+        proj_dst.mkdir(parents=True, exist_ok=True)
+        for f in sorted(proj_src.glob("example-*.md")):
+            shutil.copy2(f, proj_dst / f.name)
+
+    q_src = ROOT / "data" / "questions"
+    if q_src.is_dir():
+        shutil.copytree(q_src, seed / "questions", dirs_exist_ok=True)
+
+    return seed
 
 
 def main():
@@ -75,8 +116,19 @@ def main():
         "--collect-all", "clr_loader",
         str(ENTRY),
     ]
-    print("[..] 开始构建：", " ".join(cmd[:6]), "...")
-    proc = subprocess.run(cmd, cwd=str(ROOT))
+
+    # 示例数据打进 _MEIPASS/seed：首次运行时由 desktop.py 铺到 exe 旁边，
+    # 让「下载一个 exe 双击就能用」成立，不需要 Python 也不需要 setup
+    tmp_dir = Path(tempfile.mkdtemp(prefix="jobsys-seed-"))
+    try:
+        seed = prepare_seed(tmp_dir)
+        seed_files = sum(1 for _ in seed.rglob("*") if _.is_file())
+        cmd[-1:-1] = ["--add-data", f"{seed}{os.pathsep}seed"]
+        print(f"[..] 内置示例数据 {seed_files} 个文件")
+        print("[..] 开始构建：", " ".join(cmd[:6]), "...")
+        proc = subprocess.run(cmd, cwd=str(ROOT))
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
     if proc.returncode != 0:
         sys.exit(f"[错误] PyInstaller 构建失败，退出码 {proc.returncode}")
 
@@ -86,7 +138,7 @@ def main():
 
     size_mb = exe.stat().st_size / 1024 / 1024
     print(f"\n[OK] 构建完成：{exe}  ({size_mb:.1f} MB)")
-    print(f"     双击即可运行；数据目录保持在 {ROOT / 'data'}")
+    print("     单文件自带示例数据：拷到任意目录双击即可，首次运行自动生成 data/")
     return 0
 
 
