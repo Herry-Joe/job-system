@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历制作 · 求职作战系统</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --accent:#2F6FB5;
+  --bg:#F4F5F7;
+  --line:#E3E6EB;
+  --ink:#1F2329;
+  --muted:#6B7280;
+}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+
+/* ---------------- 顶栏 ---------------- */
+.topbar{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:10;overflow-x:auto}
+@media (max-width:1180px){.brand span{display:none}.topbar label{font-size:11.5px}}
+.brand{font-size:15px;font-weight:600;white-space:nowrap}
+.brand span{font-weight:400;font-size:12px;color:var(--muted);margin-left:8px}
+.backlink{font-size:13px;color:#4A6B8A;text-decoration:none;padding:6px 11px;border-radius:8px;border:1px solid #D0D7E2;white-space:nowrap}
+.backlink:hover{background:#F0F4F9}
+.spacer{flex:1}
+.topbar label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;flex:0 0 auto}
+.topbar button,.topbar a{white-space:nowrap;flex:0 0 auto}
+select,input[type=color],button{font:inherit;font-size:13px;border-radius:8px;border:1px solid #D0D7E2;background:#fff;color:var(--ink);padding:6px 10px}
+input[type=color]{padding:2px;width:36px;height:32px;cursor:pointer}
+button{cursor:pointer;transition:.15s}
+button:hover{background:#F0F4F9}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(.93)}
+.status{font-size:12px;color:var(--muted);min-width:96px;text-align:right}
+
+/* ---------------- 布局 ---------------- */
+.main{display:flex;height:calc(100% - 56px)}
+.editor{width:400px;flex:0 0 400px;overflow-y:auto;padding:14px 14px 60px;background:#fff;border-right:1px solid var(--line)}
+.preview-wrap{flex:1;overflow:auto;padding:24px;display:flex;justify-content:center;align-items:flex-start}
+
+/* ---------------- 编辑区 ---------------- */
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.card-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.card-head input.sec-title{flex:1;font-weight:600;font-size:13.5px;border:1px solid transparent;background:transparent;padding:4px 6px;border-radius:6px}
+.card-head input.sec-title:hover{border-color:var(--line)}
+.card-head input.sec-title:focus{border-color:var(--accent);background:#fff}
+.iconbtn{width:26px;height:26px;padding:0;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:12px;line-height:1;color:#5F5E5A}
+.iconbtn:hover{background:#F0F4F9}
+.iconbtn.danger:hover{background:#FDF0F0;color:#B42318;border-color:#E9C4C4}
+.card.hidden-sec{opacity:.5;background:#FAFAFB}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.field input,.field textarea{width:100%;font:inherit;font-size:13px;padding:7px 9px;border:1px solid #D0D7E2;border-radius:7px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:56px;line-height:1.55}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,111,181,.12)}
+.item-block{border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
+.item-block:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.item-ops{display:flex;justify-content:flex-end;gap:5px;margin-top:4px}
+.add-btn{width:100%;padding:8px;border:1px dashed #C7D2E0;background:#FBFCFE;color:#4A6B8A;border-radius:8px;font-size:12.5px}
+.add-btn:hover{background:#F2F7FC;border-color:var(--accent)}
+.hintline{font-size:11.5px;color:var(--muted);line-height:1.6;margin:-4px 0 12px}
+
+/* ---------------- 预览纸张 ---------------- */
+/* 纸张用 transform 缩放，必须脱离文档流，否则 794px 的布局宽度会撑破缩小的容器 */
+.paper-holder{position:relative;overflow:hidden}
+.paper{
+  position:absolute;top:0;left:0;
+  width:210mm;min-height:297mm;padding:15mm 16mm;background:#fff;
+  box-shadow:0 6px 28px rgba(20,26,35,.14);border-radius:2px;
+  color:#1a1a1a;font-size:10.5pt;line-height:1.62;
+  transform-origin:top left;
+  --accent:#2F6FB5;
+}
+.paper.fs-small{font-size:9.5pt}
+.paper.fs-large{font-size:11.5pt}
+.paper.d-tight{line-height:1.45}
+.paper.d-loose{line-height:1.82}
+
+/* 头部 */
+.r-head{margin-bottom:6px}
+.r-name{font-size:21pt;font-weight:700;letter-spacing:3px;line-height:1.25}
+.r-title{font-size:10.5pt;color:#444;margin-top:3px}
+.r-contact{font-size:9.5pt;color:#555;margin-top:4px;word-break:break-all}
+.r-contact i{font-style:normal;color:#BBB;margin:0 6px}
+
+/* 段落通用 */
+.r-sec{margin-top:12px}
+.r-sec h2{font-size:11.5pt;margin:0 0 6px;font-weight:700}
+.r-list{list-style:none;margin:0;padding:0}
+.r-list li{position:relative;padding-left:11px;margin-bottom:2px;text-align:justify}
+.r-list li::before{content:"·";position:absolute;left:1px;color:var(--accent);font-weight:700}
+.r-entry{margin-bottom:7px;page-break-inside:avoid;break-inside:avoid}
+.r-entry:last-child{margin-bottom:0}
+.r-entry-head{font-weight:600;margin-bottom:2px}
+
+/* 模板 1：经典单栏 */
+.tpl-classic .r-sec h2{border-bottom:1.5px solid var(--accent);padding-bottom:2px;color:var(--accent)}
+.tpl-classic .r-name{text-align:center}
+.tpl-classic .r-title,.tpl-classic .r-contact{text-align:center}
+
+/* 模板 2：现代双栏标题条 */
+.tpl-modern{padding-top:12mm}
+.tpl-modern .r-head{border-left:6px solid var(--accent);padding-left:12px}
+.tpl-modern .r-sec h2{background:var(--accent);color:#fff;padding:3px 10px;border-radius:3px;font-size:10.5pt}
+.tpl-modern .r-list li::before{color:var(--accent)}
+
+/* 模板 3：极简留白 */
+.tpl-minimal{padding:18mm 20mm}
+.tpl-minimal .r-sec{border-top:1px solid #EDEFF2;padding-top:10px;margin-top:14px}
+.tpl-minimal .r-sec h2{font-size:10pt;letter-spacing:3px;color:#8A8F98;font-weight:600}
+.tpl-minimal .r-name{font-weight:600;letter-spacing:6px;font-size:19pt}
+.tpl-minimal .r-list li::before{content:"—";color:#C9CED6;font-size:8pt;top:1px}
+
+/* 模板 4：紧凑一页 */
+.tpl-compact{padding:12mm 14mm;font-size:9.5pt;line-height:1.48}
+.tpl-compact .r-sec{margin-top:8px}
+.tpl-compact .r-sec h2{font-size:10.5pt;margin-bottom:3px;border-bottom:1px solid #DDD;padding-bottom:1px}
+.tpl-compact .r-entry{margin-bottom:5px}
+.tpl-compact .r-name{font-size:18pt}
+.tpl-compact .r-contact{font-size:9pt}
+
+.empty-tip{color:var(--muted);font-size:13px;text-align:center;padding:40px 0}
+
+/* ---------------- 打印 ---------------- */
+@media print{
+  @page{size:A4;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .topbar,.editor{display:none!important}
+  .main{display:block;height:auto}
+  .preview-wrap{display:block;padding:0;overflow:visible}
+  .paper-holder{height:auto!important;overflow:visible;position:static}
+  .paper{position:static;transform:none!important;box-shadow:none;border-radius:0;margin:0;width:210mm;min-height:0}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="backlink" href="/">← 看板</a>
+  <div class="brand">简历制作<span>结构与样式分离 · 一份数据多套模板</span></div>
+  <div class="spacer"></div>
+  <label>模板
+    <select id="tplSel"></select>
+  </label>
+  <label>主题色
+    <input type="color" id="accentPick" value="#2F6FB5">
+  </label>
+  <label>字号
+    <select id="fsSel">
+      <option value="small">小</option>
+      <option value="normal" selected>标准</option>
+      <option value="large">大</option>
+    </select>
+  </label>
+  <label>行距
+    <select id="dSel">
+      <option value="tight">紧</option>
+      <option value="normal" selected>标准</option>
+      <option value="loose">松</option>
+    </select>
+  </label>
+  <span class="status" id="status">已载入</span>
+  <button id="btnPrint" class="primary">导出 PDF</button>
+  <button id="btnDocx">导出 Word</button>
+  <button id="btnMd">导出 Markdown</button>
+</div>
+
+<div class="main">
+  <aside class="editor" id="editor"></aside>
+  <section class="preview-wrap" id="previewWrap">
+    <div class="paper-holder" id="paperHolder">
+      <div class="paper" id="paper"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const ACCENT_DEFAULT = "#2F6FB5";
+let DATA = null;
+let saveTimer = null;
+
+/* ---------------- 工具 ---------------- */
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+function setPath(obj, path, value){
+  const parts = path.split(".");
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++){
+    const k = isNaN(parts[i]) ? parts[i] : +parts[i];
+    if (cur[k] === undefined) cur[k] = {};
+    cur = cur[k];
+  }
+  const last = parts[parts.length - 1];
+  if (last === "bullets"){
+    cur[last] = String(value).split("\n").map(s => s.trim()).filter(Boolean);
+  } else {
+    cur[isNaN(last) ? last : +last] = value;
+  }
+}
+function toast(msg){
+  const st = document.getElementById("status");
+  st.textContent = msg;
+  clearTimeout(st._h);
+  st._h = setTimeout(() => { st.textContent = "已保存"; }, 2400);
+}
+
+/* ---------------- 数据 ---------------- */
+async function loadData(){
+  const r = await fetch("/api/resume/data");
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  DATA = await r.json();
+  applyThemeControls();
+  renderEditor();
+  renderPreview();
+}
+
+function scheduleSave(){
+  document.getElementById("status").textContent = "正在保存…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveData, 700);
+}
+
+async function saveData(){
+  try{
+    const r = await fetch("/api/resume/data", {
+      method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(DATA)
+    });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "HTTP " + r.status);
+    const now = new Date().toLocaleTimeString("zh-CN", {hour12: false});
+    document.getElementById("status").textContent = "已保存 " + now;
+  }catch(e){
+    document.getElementById("status").textContent = "保存失败：" + e.message;
+  }
+}
+
+/* ---------------- 左侧编辑区 ---------------- */
+function renderEditor(){
+  const b = DATA.basics;
+  let html = `
+    <div class="card">
+      <div class="card-head"><b style="font-size:13.5px">基本信息</b></div>
+      <div class="field"><label>姓名</label><input data-path="basics.name" value="${esc(b.name)}"></div>
+      <div class="field"><label>求职意向（显示在姓名下方）</label><textarea data-path="basics.title" rows="2">${esc(b.title)}</textarea></div>
+      <div class="field"><label>联系方式（每行一条）</label><textarea data-path="basics.contacts" rows="3">${esc((b.contacts || []).join("\n"))}</textarea></div>
+    </div>
+    <div class="hintline">拖动不了？用 ↑ ↓ 调整段落顺序，👁 控制是否进简历。改完自动保存。</div>
+  `;
+
+  DATA.sections.forEach((sec, si) => {
+    html += `<div class="card ${sec.visible ? "" : "hidden-sec"}">
+      <div class="card-head">
+        <input class="sec-title" data-path="sections.${si}.title" value="${esc(sec.title)}">
+        <button class="iconbtn" data-act="sec-up" data-si="${si}" title="上移">↑</button>
+        <button class="iconbtn" data-act="sec-down" data-si="${si}" title="下移">↓</button>
+        <button class="iconbtn" data-act="sec-toggle" data-si="${si}" title="${sec.visible ? "隐藏（不进简历）" : "显示"}">${sec.visible ? "👁" : "🚫"}</button>
+        <button class="iconbtn danger" data-act="sec-del" data-si="${si}" title="删除段落">✕</button>
+      </div>`;
+
+    if (sec.kind === "entries"){
+      sec.items.forEach((it, ii) => {
+        html += `<div class="item-block">
+          <div class="field"><label>小标题（项目名 / 角色 / 时间）</label>
+            <input data-path="sections.${si}.items.${ii}.heading" value="${esc(it.heading)}"></div>
+          <div class="field"><label>要点（每行一条）</label>
+            <textarea data-path="sections.${si}.items.${ii}.bullets" rows="4">${esc((it.bullets || []).join("\n"))}</textarea></div>
+          <div class="item-ops"><button class="iconbtn danger" data-act="item-del" data-si="${si}" data-ii="${ii}" title="删除此条">✕</button></div>
+        </div>`;
+      });
+      html += `<button class="add-btn" data-act="item-add" data-si="${si}">＋ 添加一条</button>`;
+    } else {
+      sec.items.forEach((it, ii) => {
+        html += `<div class="item-block">
+          <div class="field"><textarea data-path="sections.${si}.items.${ii}.text" rows="2" placeholder="一条要点">${esc(it.text)}</textarea></div>
+          <div class="item-ops"><button class="iconbtn danger" data-act="item-del" data-si="${si}" data-ii="${ii}" title="删除这一条">✕</button></div>
+        </div>`;
+      });
+      html += `<button class="add-btn" data-act="item-add" data-si="${si}">＋ 添加一条</button>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<button class="add-btn" data-act="sec-add" style="padding:10px">＋ 新增段落</button>`;
+  document.getElementById("editor").innerHTML = html;
+}
+
+/* 输入：只更新数据 + 重绘预览，不重建左侧表单（否则会丢焦点） */
+document.getElementById("editor").addEventListener("input", e => {
+  const path = e.target.dataset.path;
+  if (!path) return;
+  if (path === "basics.contacts"){
+    DATA.basics.contacts = e.target.value.split("\n").map(s => s.trim()).filter(Boolean);
+  } else {
+    setPath(DATA, path, e.target.value);
+  }
+  renderPreview();
+  scheduleSave();
+});
+
+/* 按钮：结构变化，需要重建左侧 */
+document.getElementById("editor").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const si = +btn.dataset.si;
+  const ii = +btn.dataset.ii;
+  const secs = DATA.sections;
+
+  if (act === "sec-up" && si > 0){
+    [secs[si - 1], secs[si]] = [secs[si], secs[si - 1]];
+  } else if (act === "sec-down" && si < secs.length - 1){
+    [secs[si + 1], secs[si]] = [secs[si], secs[si + 1]];
+  } else if (act === "sec-toggle"){
+    secs[si].visible = !secs[si].visible;
+  } else if (act === "sec-del"){
+    if (!confirm(`删除段落「${secs[si].title}」？该段 ${secs[si].items.length} 条内容会一起删掉。`)) return;
+    secs.splice(si, 1);
+  } else if (act === "item-add"){
+    const kind = secs[si].kind;
+    secs[si].items.push(kind === "entries"
+      ? {id: "i" + Math.random().toString(16).slice(2, 10), heading: "", bullets: []}
+      : {id: "i" + Math.random().toString(16).slice(2, 10), text: ""});
+  } else if (act === "item-del"){
+    secs[si].items.splice(ii, 1);
+  } else if (act === "sec-add"){
+    const title = prompt("段落标题（如：实习经历 / 校园经历 / 自我评价）", "新段落");
+    if (title === null) return;
+    const kind = confirm("这条段落要「项目式」（带小标题+要点）吗？\n确定=项目式，取消=纯要点列表") ? "entries" : "list";
+    DATA.sections.push({
+      id: "s" + Math.random().toString(16).slice(2, 10),
+      title: title.trim() || "新段落",
+      kind, visible: true, items: []
+    });
+  } else {
+    return;
+  }
+  renderEditor();
+  renderPreview();
+  scheduleSave();
+});
+
+/* ---------------- 右侧预览 ---------------- */
+function renderPreview(){
+  const b = DATA.basics;
+  const contacts = (b.contacts || []).map(esc).join("<i>|</i>");
+  let html = `<div class="r-head">
+    <div class="r-name">${esc(b.name)}</div>
+    ${b.title ? `<div class="r-title">${esc(b.title)}</div>` : ""}
+    ${contacts ? `<div class="r-contact">${contacts}</div>` : ""}
+  </div>`;
+
+  DATA.sections.filter(s => s.visible).forEach(sec => {
+    if (!sec.items.length) return;
+    html += `<section class="r-sec"><h2>${esc(sec.title)}</h2>`;
+    if (sec.kind === "entries"){
+      sec.items.forEach(it => {
+        html += `<div class="r-entry">`;
+        if (it.heading) html += `<div class="r-entry-head">${esc(it.heading)}</div>`;
+        if (it.bullets && it.bullets.length){
+          html += `<ul class="r-list">` + it.bullets.map(x => `<li>${esc(x)}</li>`).join("") + `</ul>`;
+        }
+        html += `</div>`;
+      });
+    } else {
+      html += `<ul class="r-list">` + sec.items.map(it => `<li>${esc(it.text)}</li>`).join("") + `</ul>`;
+    }
+    html += `</section>`;
+  });
+
+  const paper = document.getElementById("paper");
+  paper.innerHTML = html || `<div class="empty-tip">还没有内容，左侧开始填写</div>`;
+  applyPaperTheme();
+  fitPreview();
+}
+
+function applyPaperTheme(){
+  const t = DATA.theme || {};
+  const paper = document.getElementById("paper");
+  paper.className = "paper tpl-" + (t.template || "classic") +
+    " fs-" + (t.fontSize || "normal") + " d-" + (t.density || "normal");
+  paper.style.setProperty("--accent", t.accent || ACCENT_DEFAULT);
+}
+
+function fitPreview(){
+  const wrap = document.getElementById("previewWrap");
+  const paper = document.getElementById("paper");
+  const holder = document.getElementById("paperHolder");
+  const avail = wrap.clientWidth - 48;
+  const w = paper.offsetWidth || 794;      // 210mm ≈ 794px @96dpi
+  const scale = Math.min(1, avail / w);
+  paper.style.transform = `scale(${scale})`;
+  holder.style.width = w * scale + "px";
+  holder.style.height = paper.offsetHeight * scale + "px";
+}
+window.addEventListener("resize", fitPreview);
+
+/* ---------------- 顶栏控件 ---------------- */
+function applyThemeControls(){
+  const t = DATA.theme || {};
+  document.getElementById("tplSel").value = t.template || "classic";
+  document.getElementById("accentPick").value = t.accent || ACCENT_DEFAULT;
+  document.getElementById("fsSel").value = t.fontSize || "normal";
+  document.getElementById("dSel").value = t.density || "normal";
+}
+
+function bindTheme(){
+  document.getElementById("tplSel").addEventListener("change", e => {
+    DATA.theme.template = e.target.value; renderPreview(); scheduleSave();
+  });
+  document.getElementById("accentPick").addEventListener("input", e => {
+    DATA.theme.accent = e.target.value; renderPreview(); scheduleSave();
+  });
+  document.getElementById("fsSel").addEventListener("change", e => {
+    DATA.theme.fontSize = e.target.value; renderPreview(); scheduleSave();
+  });
+  document.getElementById("dSel").addEventListener("change", e => {
+    DATA.theme.density = e.target.value; renderPreview(); scheduleSave();
+  });
+}
+
+/* ---------------- 导出 ---------------- */
+document.getElementById("btnPrint").addEventListener("click", () => {
+  // 打印前先把缩放还原，否则打印出来是缩小的
+  const paper = document.getElementById("paper");
+  const prev = paper.style.transform;
+  paper.style.transform = "none";
+  setTimeout(() => {
+    window.print();
+    paper.style.transform = prev;
+  }, 60);
+});
+
+document.getElementById("btnDocx").addEventListener("click", async () => {
+  const btn = document.getElementById("btnDocx");
+  btn.disabled = true; btn.textContent = "生成中…";
+  try{
+    const r = await fetch("/api/resume/docx", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "HTTP " + r.status);
+    toast("Word 已生成：" + j.docx);
+  }catch(e){
+    toast("导出失败：" + e.message);
+  }finally{
+    btn.disabled = false; btn.textContent = "导出 Word";
+  }
+});
+
+document.getElementById("btnMd").addEventListener("click", async () => {
+  try{
+    const r = await fetch("/api/resume/markdown", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "HTTP " + r.status);
+    const blob = new Blob([j.markdown], {type: "text/markdown;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = (DATA.basics.name || "简历") + "-简历.md";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("Markdown 已下载");
+  }catch(e){
+    toast("导出失败：" + e.message);
+  }
+});
+
+/* ---------------- 启动 ---------------- */
+(async function init(){
+  // 模板下拉从服务端拿，避免前端硬编码与服务端不一致
+  try{
+    const r = await fetch("/api/resume/templates");
+    const j = await r.json();
+    document.getElementById("tplSel").innerHTML = j.templates
+      .map(t => `<option value="${t.key}" title="${esc(t.desc)}">${esc(t.name)}</option>`).join("");
+  }catch(e){ /* 拿不到就用默认 */ }
+
+  bindTheme();
+  try{
+    await loadData();
+  }catch(e){
+    document.getElementById("editor").innerHTML = `<div class="empty-tip">载入失败：${esc(e.message)}</div>`;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+{
+  "updated": "2026-10-21",
+  "note": "示例企业库：以贵州/四川等西南地区电力、自动化相关单位为例，演示数据结构与官方招聘入口。可按自己的目标地区整体替换 employers 数组。招聘入口只收录官方渠道；标 todo 的为待核实项，使用前务必以官网或公众号公告为准。",
+  "categories": {
+    "grid": "电网系",
+    "generation": "发电集团",
+    "epc": "电建/设计院",
+    "defense": "军工航天/电子",
+    "local": "省属国企",
+    "equipment": "装备制造"
+  },
+  "employers": [
+    {
+      "id": "gz-csg",
+      "name": "贵州电网有限责任公司",
+      "short": "贵州电网",
+      "group": "中国南方电网",
+      "category": "grid",
+      "region": "贵州各地州",
+      "province": "贵州",
+      "priority": 1,
+      "official": "https://www.csg.cn",
+      "recruit": "https://zhaopin.csg.cn",
+      "channel": "南网员工招聘系统（唯一官方渠道）+「南网微招聘」APP",
+      "fit": [
+        "电气",
+        "自动化",
+        "信息通信",
+        "机械测控"
+      ],
+      "undergrad": "本科可报，县域岗位多",
+      "notes": "贵州属南网辖域；秋招主战场，笔试含电气专业+行测"
+    },
+    {
+      "id": "csg-digital",
+      "name": "南方电网数字电网集团",
+      "short": "南网数字集团",
+      "group": "中国南方电网",
+      "category": "grid",
+      "region": "广州/深圳",
+      "province": "广东",
+      "priority": 2,
+      "official": "https://www.csg.cn",
+      "recruit": "https://zhaopin.csg.cn",
+      "channel": "南网员工招聘系统",
+      "fit": [
+        "嵌入式",
+        "算法",
+        "硬件",
+        "计算机"
+      ],
+      "undergrad": "往年多要求硕士，本科关注提前批",
+      "notes": "嵌入式方向最对口；可关注暑期实习/提前批"
+    },
+    {
+      "id": "sgcc-sc-cq",
+      "name": "国网四川省电力公司 / 国网重庆市电力公司",
+      "short": "国网川渝",
+      "group": "国家电网",
+      "category": "grid",
+      "region": "四川/重庆",
+      "province": "四川/重庆",
+      "priority": 2,
+      "official": "https://www.sgcc.com.cn",
+      "recruit": "https://zhaopin.sgcc.com.cn",
+      "channel": "国家电网人力资源招聘平台（唯一官方渠道）",
+      "fit": [
+        "电气",
+        "自动化",
+        "通信"
+      ],
+      "undergrad": "本科可报",
+      "notes": "川渝属国网；若考虑出黔发展，走国网统考批次"
+    },
+    {
+      "id": "nari",
+      "name": "国网电力科学研究院（南瑞集团）",
+      "short": "南瑞集团",
+      "group": "国家电网",
+      "category": "equipment",
+      "region": "南京/北京/合肥/西安等",
+      "province": "江苏",
+      "priority": 2,
+      "official": "https://job.sgepri.sgcc.com.cn",
+      "recruit": "https://job.sgepri.sgcc.com.cn",
+      "channel": "南瑞招聘官网（另有国家电网招聘平台批次）",
+      "fit": [
+        "电力系统自动化",
+        "嵌入式",
+        "计算机",
+        "继电保护"
+      ],
+      "undergrad": "工程履约类本科可报，研发类多要求硕士",
+      "notes": "电力自动化头部；嵌入式/测控岗与项目经历高度相关"
+    },
+    {
+      "id": "chd",
+      "name": "中国华电集团有限公司",
+      "short": "中国华电",
+      "group": "五大发电",
+      "category": "generation",
+      "region": "全国（贵州有乌江公司）",
+      "province": "全国",
+      "priority": 1,
+      "official": "https://www.chd.com.cn",
+      "recruit": "https://rencaishichang.chd.com.cn",
+      "channel": "中国华电招聘平台（校园招聘/青年骏才）",
+      "fit": [
+        "电气",
+        "自动化",
+        "热能动力",
+        "新能源"
+      ],
+      "undergrad": "本科可报",
+      "notes": "电力类院校校友资源较集中的央企之一，校招宣讲覆盖面广"
+    },
+    {
+      "id": "wjsd",
+      "name": "贵州乌江水电开发有限责任公司（华电贵州）",
+      "short": "乌江水电",
+      "group": "中国华电",
+      "category": "generation",
+      "region": "贵州（贵阳/遵义/毕节等）",
+      "province": "贵州",
+      "priority": 1,
+      "official": "http://www.wjsd.com.cn",
+      "recruit": "https://rencaishichang.chd.com.cn",
+      "channel": "华电招聘平台 → 乌江公司批次；官网「信息公开-员工招聘」同步公告",
+      "fit": [
+        "电气",
+        "自动化",
+        "热能动力",
+        "水利水电"
+      ],
+      "undergrad": "本科可报（生产类）",
+      "notes": "在黔核心企业，水电+火电+新能源；本示例中列为高优先级"
+    },
+    {
+      "id": "chng",
+      "name": "中国华能集团有限公司",
+      "short": "中国华能",
+      "group": "五大发电",
+      "category": "generation",
+      "region": "全国（云南澜沧江等）",
+      "province": "全国",
+      "priority": 2,
+      "official": "https://www.chng.com.cn",
+      "recruit": "https://zhaopin.chng.com.cn",
+      "channel": "中国华能校园招聘系统（唯一指定平台）",
+      "fit": [
+        "电气",
+        "自动化",
+        "能源动力",
+        "测控"
+      ],
+      "undergrad": "本科可报",
+      "notes": "西南方向关注澜沧江水电；统一综合素质测评"
+    },
+    {
+      "id": "cdt",
+      "name": "中国大唐集团有限公司",
+      "short": "中国大唐",
+      "group": "五大发电",
+      "category": "generation",
+      "region": "全国（贵州有分公司）",
+      "province": "全国",
+      "priority": 2,
+      "official": "https://zhaopin.china-cdt.com",
+      "recruit": "https://zhaopin.china-cdt.com",
+      "channel": "中国大唐人力资源市场平台",
+      "fit": [
+        "电气",
+        "自动化",
+        "能源动力"
+      ],
+      "undergrad": "本科可报",
+      "notes": "大唐贵州发电为在黔单位；笔试职业能力+专业基础"
+    },
+    {
+      "id": "spic",
+      "name": "国家电力投资集团有限公司",
+      "short": "国家电投",
+      "group": "五大发电",
+      "category": "generation",
+      "region": "全国（贵州金元）",
+      "province": "全国",
+      "priority": 2,
+      "official": "https://www.spic.com.cn",
+      "recruit": "https://www.iguopin.com",
+      "channel": "国聘网「国家电投集团专场」（链接随届次变化，以官网公告为准）",
+      "fit": [
+        "电气",
+        "自动化",
+        "能源动力",
+        "储能"
+      ],
+      "undergrad": "本科可报",
+      "notes": "贵州金元（火电/水电/新能源）；清洁能源装机占比高"
+    },
+    {
+      "id": "chnenergy",
+      "name": "国家能源投资集团有限责任公司",
+      "short": "国家能源集团",
+      "group": "五大发电",
+      "category": "generation",
+      "region": "全国（贵州/四川有单位）",
+      "province": "全国",
+      "priority": 2,
+      "official": "https://www.chnenergy.com.cn",
+      "recruit": "https://zhaopin.chnenergy.com.cn",
+      "channel": "国家能源集团人力资源招聘系统",
+      "fit": [
+        "电气",
+        "自动化",
+        "能源动力",
+        "采矿"
+      ],
+      "undergrad": "本科可报",
+      "notes": "原神华系，煤电一体化；统考时间较早（9-10月报名）"
+    },
+    {
+      "id": "powerchina",
+      "name": "中国电力建设集团有限公司",
+      "short": "中国电建",
+      "group": "电建",
+      "category": "epc",
+      "region": "全国",
+      "province": "全国",
+      "priority": 2,
+      "official": "https://www.powerchina.cn",
+      "recruit": "https://zhaopin.powerchina.cn",
+      "channel": "中国电建招聘平台（各子企业分别发布）",
+      "fit": [
+        "电气",
+        "自动化",
+        "新能源",
+        "机电"
+      ],
+      "undergrad": "本科可报（施工/技术岗为主）",
+      "notes": "子公司多、岗位量大；注意工作地点与项目驻场"
+    },
+    {
+      "id": "ceec",
+      "name": "中国能源建设集团有限公司",
+      "short": "中国能建",
+      "group": "能建",
+      "category": "epc",
+      "region": "全国",
+      "province": "全国",
+      "priority": 3,
+      "official": "http://www.ceec.net.cn",
+      "recruit": "https://ceec.iguopin.com",
+      "channel": "国聘网中国能建专场（各院所另设邮箱投递）",
+      "fit": [
+        "电气",
+        "自动化",
+        "能源动力"
+      ],
+      "undergrad": "本科可报（设计院多要求硕士）",
+      "notes": "设计院序列学历门槛偏高，工程公司本科岗更多"
+    },
+    {
+      "id": "gzedi",
+      "name": "中国电建集团贵州电力设计研究院",
+      "short": "电建贵州院",
+      "group": "中国电建",
+      "category": "epc",
+      "region": "贵阳",
+      "province": "贵州",
+      "priority": 3,
+      "official": "https://zhaopin.powerchina.cn",
+      "recruit": "https://zhaopin.powerchina.cn",
+      "channel": "中国电建招聘平台（搜索「贵州院」）",
+      "fit": [
+        "电气",
+        "自动化",
+        "新能源"
+      ],
+      "undergrad": "校招以硕士为主，部分岗位本科放宽",
+      "notes": "本地设计院，2027 秋招需逐条核对专业与学历"
+    },
+    {
+      "id": "casic-10",
+      "name": "航天江南集团有限公司（航天科工十院）",
+      "short": "航天江南",
+      "group": "中国航天科工",
+      "category": "defense",
+      "region": "贵阳/遵义（另有苏州/北京等）",
+      "province": "贵州",
+      "priority": 1,
+      "official": "https://www.iguopin.com/company?id=208834953599780985",
+      "recruit": "https://www.iguopin.com/company?id=208834953599780985",
+      "channel": "国聘「航天江南集团」页面 + 公众号「航天十院招聘平台」",
+      "fit": [
+        "控制",
+        "嵌入式",
+        "电子",
+        "计算机",
+        "机械"
+      ],
+      "undergrad": "本科可报（部分岗位）",
+      "notes": "在黔军工核心，控制/嵌入式最对口；政审与保密要求"
+    },
+    {
+      "id": "avic-guifei",
+      "name": "中航贵州飞机有限责任公司（航空工业贵飞）",
+      "short": "贵飞",
+      "group": "中国航空工业",
+      "category": "defense",
+      "region": "安顺",
+      "province": "贵州",
+      "priority": 2,
+      "official": "https://www.avic.com",
+      "recruit": "",
+      "channel": "随航空工业成飞批次校招（官方渠道扫码投递）；咨询 0851-33685216",
+      "fit": [
+        "自动化",
+        "控制",
+        "电气",
+        "测控"
+      ],
+      "undergrad": "本科可报（设计研发/工艺技术岗）",
+      "notes": "招聘入口随成飞批次变动，投递前以「航空工业成飞」公告为准"
+    },
+    {
+      "id": "zhenhua",
+      "name": "中国振华电子集团有限公司",
+      "short": "中国振华",
+      "group": "中国电子（CEC）",
+      "category": "defense",
+      "region": "贵阳/凯里（另有多地）",
+      "province": "贵州",
+      "priority": 2,
+      "official": "https://career.cec.com.cn",
+      "recruit": "https://career.cec.com.cn",
+      "channel": "中国电子招聘平台（网申唯一入口）",
+      "fit": [
+        "电子",
+        "嵌入式",
+        "自动化",
+        "集成电路"
+      ],
+      "undergrad": "本科可报",
+      "notes": "三线电子基地（083）出身，元器件/集成电路；贵阳总部"
+    },
+    {
+      "id": "moutai",
+      "name": "中国贵州茅台酒厂（集团）有限责任公司",
+      "short": "茅台集团",
+      "group": "贵州省属",
+      "category": "local",
+      "region": "仁怀/贵阳/上海",
+      "province": "贵州",
+      "priority": 3,
+      "official": "https://www.moutaichina.com",
+      "recruit": "https://zp.moutai.com.cn/outhome/planList",
+      "channel": "贵州茅台人事招聘系统 + 官网「信息公开-招聘公告」",
+      "fit": [
+        "自动化",
+        "电气",
+        "机械",
+        "计算机"
+      ],
+      "undergrad": "本科可报（岗位少、竞争极烈）",
+      "notes": "设备/自动化岗偶开；笔试行测+专业知识，流程较长"
+    },
+    {
+      "id": "gzlh",
+      "name": "贵州磷化（集团）有限责任公司",
+      "short": "贵州磷化",
+      "group": "贵州省属",
+      "category": "local",
+      "region": "贵阳/福泉/开阳/瓮安",
+      "province": "贵州",
+      "priority": 2,
+      "official": "https://www.guizhoulinhua.com",
+      "recruit": "https://gzlhjt.zhiye.com/campus/jobs",
+      "channel": "磷化集团校园招聘系统（zhiye 平台）",
+      "fit": [
+        "自动化",
+        "电气",
+        "仪表",
+        "数字化"
+      ],
+      "undergrad": "本科可报（生产技术 10-15 万/年）",
+      "notes": "省管大一型；设备电气仪表数字化类明确招自动化"
+    },
+    {
+      "id": "gzenergy",
+      "name": "贵州能源集团有限公司",
+      "short": "贵州能源集团",
+      "group": "贵州省属",
+      "category": "local",
+      "region": "贵阳/六盘水/安顺",
+      "province": "贵州",
+      "priority": 2,
+      "official": "https://gznyjt.cn",
+      "recruit": "",
+      "channel": "官网招聘公告 + 校招宣讲（邮箱投递为主，入口以公告为准）",
+      "fit": [
+        "电气",
+        "自动化",
+        "机电",
+        "监测监控"
+      ],
+      "undergrad": "本科可报",
+      "notes": "盘江煤电+乌江能源重组；旗下盘江股份有火电/新能源岗"
+    },
+    {
+      "id": "dongfang",
+      "name": "中国东方电气集团有限公司",
+      "short": "东方电气",
+      "group": "装备制造",
+      "category": "equipment",
+      "region": "成都/德阳/自贡等",
+      "province": "四川",
+      "priority": 3,
+      "official": "https://www.dongfang.com",
+      "recruit": "https://zhaopin.dongfang.com",
+      "channel": "东方电气招聘平台（校招/社招统一）",
+      "fit": [
+        "电气",
+        "自动化",
+        "控制",
+        "机械"
+      ],
+      "undergrad": "本科可报（技能/工艺岗），研发多要求硕士",
+      "notes": "发电设备龙头；自动化类有设计/工艺/调试岗"
+    },
+    {
+      "id": "harbin-electric",
+      "name": "哈尔滨电气集团有限公司",
+      "short": "哈电集团",
+      "group": "装备制造",
+      "category": "equipment",
+      "region": "哈尔滨/秦皇岛/天津等",
+      "province": "黑龙江",
+      "priority": 3,
+      "official": "https://www.harbin-electric.com/zxns/xyzp.htm",
+      "recruit": "https://www.harbin-electric.com/zxns/xyzp.htm",
+      "channel": "哈电集团官网「招贤纳士-校园招聘」",
+      "fit": [
+        "电气",
+        "自动化",
+        "控制",
+        "机械"
+      ],
+      "undergrad": "本科可报",
+      "notes": "三大动力之一；离家较远，作为备选"
+    },
+    {
+      "id": "cee",
+      "name": "中国电气装备集团有限公司",
+      "short": "中国电气装备",
+      "group": "装备制造",
+      "category": "equipment",
+      "region": "上海/许昌/平顶山/西安等",
+      "province": "上海",
+      "priority": 3,
+      "official": "https://ideal.51job.com/CEE2027",
+      "recruit": "https://ideal.51job.com/CEE2027",
+      "channel": "集团校招网申（51job 专场，链接随届次变化）",
+      "fit": [
+        "电气",
+        "自动化",
+        "电力电子",
+        "嵌入式"
+      ],
+      "undergrad": "本科可报",
+      "notes": "含许继/平高/中国西电等；输配电装备全链条"
+    },
+    {
+      "id": "xj",
+      "name": "许继集团有限公司",
+      "short": "许继集团",
+      "group": "中国电气装备",
+      "category": "equipment",
+      "region": "河南许昌（多地研发中心）",
+      "province": "河南",
+      "priority": 3,
+      "official": "http://www.xjgc.com",
+      "recruit": "https://campus.51job.com/xjzp2027",
+      "channel": "许继校招网申（51job 专场）+ 邮箱 xjzp@xj.cee-group.cn",
+      "fit": [
+        "电气",
+        "自动化",
+        "嵌入式",
+        "电力电子"
+      ],
+      "undergrad": "本科可报",
+      "notes": "继电保护/智能电网/充换电；产品开发岗需求量大"
+    },
+    {
+      "id": "csg-extra",
+      "name": "南方电网超高压输电公司 / 南网科研院",
+      "short": "南网超高压/科研院",
+      "group": "中国南方电网",
+      "category": "grid",
+      "region": "广州/贵州等",
+      "province": "广东",
+      "priority": 3,
+      "official": "https://www.csg.cn",
+      "recruit": "https://zhaopin.csg.cn",
+      "channel": "南网员工招聘系统",
+      "fit": [
+        "电气",
+        "控制",
+        "通信"
+      ],
+      "undergrad": "多要求硕士，作为冲刺项",
+      "notes": "竞争激烈，本科慎投；有硕士打算可长期关注"
+    },
+    {
+      "id": "cscec4b-gz",
+      "name": "中建四局贵州投资建设有限公司",
+      "short": "中建四局贵州",
+      "group": "中国建筑",
+      "category": "epc",
+      "region": "贵阳",
+      "province": "贵州",
+      "priority": 3,
+      "official": "",
+      "recruit": "",
+      "channel": "todo：招聘入口待核实（往年走校招宣讲+官网投递）",
+      "fit": [
+        "自动化",
+        "电气",
+        "机电"
+      ],
+      "undergrad": "本科可报",
+      "notes": "2026 校招曾开放自动化/能动专业；以当年公告为准"
+    },
+    {
+      "id": "csg-gz-digital",
+      "name": "贵州电网信息通信分公司 / 电科院",
+      "short": "贵州电网信通/电科院",
+      "group": "中国南方电网",
+      "category": "grid",
+      "region": "贵阳",
+      "province": "贵州",
+      "priority": 3,
+      "official": "https://www.csg.cn",
+      "recruit": "https://zhaopin.csg.cn",
+      "channel": "南网员工招聘系统（按单位筛选）",
+      "fit": [
+        "通信",
+        "自动化",
+        "计算机"
+      ],
+      "undergrad": "本科可报（视岗位）",
+      "notes": "专业公司岗位，比供电局更偏技术；招聘批次随南网统一"
+    }
+  ]
+}

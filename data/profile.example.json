@@ -1,0 +1,64 @@
+{
+  "_note": "这是示例画像。运行 python scripts/setup.py 会复制成 data/profile.json，然后按自己的情况修改。skills 的 weight 决定匹配分权重，aliases 是 JD 里可能出现的同义写法。",
+  "identity": {
+    "name": "李知行",
+    "school": "某某大学",
+    "major": "自动化",
+    "grade": "本科大三（2023 级，2023/09 – 2027/06，工学学士）",
+    "city": "示例城市",
+    "rank": "专业排名前 30%（示例）",
+    "contact": {
+      "phone": "13800138000",
+      "email": "your.name@example.com",
+      "github": "your-github-id"
+    },
+    "certs": ["CET-4", "全国计算机等级考试二级"],
+    "awards": [
+      "全国大学生电子设计竞赛 · 省级二等奖（2025/08，示例）",
+      "校级程序设计竞赛 · 三等奖（2024/12，示例）"
+    ],
+    "resume_source": "resumes/source/你的原始简历.docx（可选，放这里便于对照）"
+  },
+  "target": {
+    "primary": "嵌入式 / 自动化方向技术岗",
+    "roles": ["嵌入式软件开发", "自动化 / 控制", "测控 / 仪器"],
+    "regions": ["不限（按自己的目标城市改）"],
+    "employer_types": [
+      "按行业列出目标单位类型，例如：装备制造、汽车电子、工业自动化集成商",
+      "电网 / 发电集团 / 军工院所（如果投国企方向）",
+      "省属国企与地方龙头"
+    ],
+    "type": "2027 届秋招为主战场（2026/09–11）；暑期实习为辅（2026/03–06 关注）",
+    "notes": "target-employers.md 可放自己的观察清单；企业库在 data/employers.json"
+  },
+  "skills": [
+    {"name": "嵌入式开发", "weight": 12, "aliases": ["嵌入式", "单片机", "mcu", "firmware", "固件"]},
+    {"name": "自动化/控制理论", "weight": 8, "aliases": ["自动化", "自动控制", "控制理论", "过程控制", "过程自动化"]},
+    {"name": "C/C++", "weight": 10, "aliases": ["c/c++", "c++", "c语言", "c 语言", "embedded c", "ansi c", "嵌入式c"]},
+    {"name": "STM32", "weight": 10, "aliases": ["stm32", "cortex-m", "stm32f", "hal库"]},
+    {"name": "通信协议", "weight": 9, "aliases": ["uart", "spi", "i2c", "can", "串口", "modbus", "通信协议"]},
+    {"name": "RTOS", "weight": 8, "aliases": ["rtos", "freertos", "rt-thread", "ucos", "实时操作系统"]},
+    {"name": "硬件调试", "weight": 8, "aliases": ["硬件调试", "示波器", "逻辑分析仪", "看门狗", "debug", "调试"]},
+    {"name": "PID/控制算法", "weight": 8, "aliases": ["pid", "pd控制", "闭环", "控制算法", "运动控制", "伺服"]},
+    {"name": "定时器/电机/编码器", "weight": 6, "aliases": ["pwm", "定时器", "步进电机", "电机", "编码器", "舵机"]},
+    {"name": "视觉/机器视觉", "weight": 7, "aliases": ["机器视觉", "yolo", "opencv", "视觉", "图像处理"]},
+    {"name": "IMU/传感器", "weight": 5, "aliases": ["imu", "mpu6050", "icm", "传感器", "陀螺仪", "加速度计"]},
+    {"name": "ESP32", "weight": 5, "aliases": ["esp32", "esp-idf"]},
+    {"name": "Python", "weight": 5, "aliases": ["python", "pandas", "numpy", "脚本"]},
+    {"name": "电路基础", "weight": 4, "aliases": ["模电", "数电", "电路", "原理图", "pcb"]},
+    {"name": "Linux", "weight": 5, "aliases": ["linux", "ubuntu", "shell", "嵌入式linux"]},
+    {"name": "Matlab/Simulink", "weight": 4, "aliases": ["matlab", "simulink"]},
+    {"name": "数据结构与算法", "weight": 6, "aliases": ["数据结构", "算法", "链表", "排序"]},
+    {"name": "版本管理", "weight": 3, "aliases": ["git", "github", "版本控制"]}
+  ],
+  "projects": [
+    "data/projects/example-01-智能循迹小车.md",
+    "data/projects/example-02-零件缺陷检测原型.md"
+  ],
+  "portfolio": [],
+  "match": {
+    "method": "alias-substring-weighted",
+    "score_formula": "100 * Σ(命中技能权重) / Σ(全部技能权重)",
+    "notes": "确定性关键词评分，零成本。skills 只放你真的会的东西——不在技能池里的词，差距分析会归到 learn 类提醒你去补。"
+  }
+}

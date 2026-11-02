@@ -1,0 +1,107 @@
+{
+  "_note": "示例简历（虚构人物）。运行 scripts/setup.py 会复制成 data/resume.json；也可以直接在看板的「简历制作器」里改。",
+  "version": 1,
+  "updated": "2026-11-02",
+  "basics": {
+    "name": "李知行",
+    "title": "嵌入式 / 自动化方向技术岗（示例意向，可改成具体岗位）",
+    "contacts": [
+      "13800138000",
+      "your.name@example.com",
+      "GitHub: your-github-id"
+    ]
+  },
+  "sections": [
+    {
+      "id": "sc5683f40",
+      "title": "教育背景",
+      "kind": "list",
+      "visible": true,
+      "items": [
+        {
+          "id": "i608c8c49",
+          "text": "某某大学 · 自动化 · 工学学士（2023/09 – 2027/06）"
+        },
+        {
+          "id": "ie3713afc",
+          "text": "主修课程：自动控制原理、单片机原理与应用、嵌入式系统、信号与系统、C 语言程序设计"
+        },
+        {
+          "id": "iab10101c",
+          "text": "成绩：专业排名前 30%（示例，按实情填写或删除）"
+        }
+      ]
+    },
+    {
+      "id": "sd8e1e1b4",
+      "title": "专业技能",
+      "kind": "list",
+      "visible": true,
+      "items": [
+        {
+          "id": "i6c23a1c6",
+          "text": "嵌入式：C / Python、STM32（HAL 库）、ESP32、FreeRTOS 基础"
+        },
+        {
+          "id": "i4e27e5db",
+          "text": "控制与通信：PID 闭环调节、UART / I2C / SPI 驱动开发"
+        },
+        {
+          "id": "i7e36687c",
+          "text": "工具：Git、Keil MDK、STM32CubeMX、Altium Designer（基础）"
+        },
+        {
+          "id": "i794231cd",
+          "text": "证书：英语四级（CET-4）、全国计算机等级考试二级"
+        }
+      ]
+    },
+    {
+      "id": "sb5d58129",
+      "title": "项目经历",
+      "kind": "entries",
+      "visible": true,
+      "items": [
+        {
+          "id": "i058cad17",
+          "heading": "智能循迹小车｜嵌入式开发（2025/03 – 2025/06）",
+          "bullets": [
+            "基于 STM32F103 实现循迹与避障：红外阵列采集路径偏差，经 PID 输出差速控制量。",
+            "用定时器 PWM 驱动双直流电机，编码器测速构成速度闭环，直道与弯道切换时无明显超调。",
+            "整机连续运行 30 分钟未出现丢步（示例数据，请替换为你的真实结果）。"
+          ]
+        },
+        {
+          "id": "i6f37fa97",
+          "heading": "零件缺陷检测原型｜视觉方向（2025/09 – 2025/11）",
+          "bullets": [
+            "用 OpenCV 完成灰度化、滤波与轮廓提取，识别划痕与缺料两类缺陷。",
+            "在树莓派上部署，单帧处理耗时约 120 ms，满足产线节拍要求（示例数据）。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s537cb39b",
+      "title": "竞赛与荣誉",
+      "kind": "list",
+      "visible": true,
+      "items": [
+        {
+          "id": "i9f788e8f",
+          "text": "全国大学生电子设计竞赛 · 省级二等奖（2025/08，参赛队员）"
+        },
+        {
+          "id": "i75d71654",
+          "text": "校级程序设计竞赛 · 三等奖（2024/12）"
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "template": "classic",
+    "accent": "#2F6FB5",
+    "fontSize": "normal",
+    "density": "normal"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "followup_days": {
+    "collected": 3,
+    "evaluated": 3,
+    "applied": 14,
+    "written_test": 7,
+    "interviewing": 10
+  },
+  "weekly_goal": {
+    "collected": 10,
+    "applied": 4
+  },
+  "notes": {
+    "followup_days": "岗位在某个状态停留超过该天数仍未推进，即视为「该跟进了」。collected=收集后多久必须评估完；applied=投递后多久可以礼貌跟进；央国企流程慢，14 天是下限，别太早催。",
+    "weekly_goal": "每周投递节奏基线。央国企秋招集中放岗，周投 4 个是可持续强度，不是上限。",
+    "adjust": "直接改数字即可，不需要改代码；改完刷新看板立刻生效。"
+  },
+  "updated": "2026-11-02"
+}

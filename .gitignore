@@ -1,0 +1,35 @@
+# ============ 运行产物（可重建，不进版本库）============
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# ============ 个人数据（不进版本库）============
+# 模板见同目录 *.example.*，用 python scripts/setup.py 生成自己的副本。
+# 这样仓库可以公开分享，你的简历/手机号/投递记录只留在本地。
+/data/profile.json
+/data/resume.json
+/data/jobhunter.db
+/data/target-employers.md
+/data/projects/*.md
+!/data/projects/example-*.md
+/resumes/master/*.md
+!/resumes/master/*.example.md
+/resumes/source/
+/output/resumes/
+/output/weekly/
+/backups/
+
+# ============ 本地缓存与日志 ============
+data/.webview/
+data/_probe.json
+data/app.log
+data/.smoke.db
+data/_*.txt
+assets/_*.png
+
+# ============ 导出物 ============
+output/resumes/variants/*.docx
+# 示例目录里由个人真实数据生成的文件（截图/导出件），换自己的数据后重生成
+/output/examples/resume-*
