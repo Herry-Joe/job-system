@@ -33,3 +33,7 @@ assets/_*.png
 output/resumes/variants/*.docx
 # 示例目录里由个人真实数据生成的文件（截图/导出件），换自己的数据后重生成
 /output/examples/resume-*
+
+/output/examples/*.csv
+/output/examples/*.png
+!/output/examples/demo-*.png
